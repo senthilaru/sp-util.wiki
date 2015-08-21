@@ -9,7 +9,9 @@ It will scan through the object graph deeper and finds the `@Mask` annotation an
 ``` java
 public class UserInfo{
    @Mask  
-   private String emailId;
+   private String emailId = "myemail@domain.com";
+   private boolean online = true;
+   private List<ContactNumber> instances = new ArrayList<>();
 }
 ```
 2. Initialize the MaskLogger and use the toString method, pass the domain object.
@@ -17,6 +19,7 @@ public class UserInfo{
 UserInfo instance = new UserInfo();
 MaskLogger maskLogger= new MaskLogger();
 String maskedString = maskLogger.toString(instance);
+System.out.println(maskedString); // Print as: [emailId=XX, online=true,instances=[]]
 ```
 Note: If you using it in the spring application, initialize using below
 ``` xml
