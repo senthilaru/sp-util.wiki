@@ -3,6 +3,14 @@ The core functionality of this tool is similar to the method toString() in a jav
 annotation and masks the values of the confidential information.
 It will scan through the object graph deeper and finds the `@Mask` annotation and manipulates the values.
 
+**Installation**
+```xml
+<dependency>
+    <groupId>com.immibytes</groupId>
+    <artifactId>sp-utils</artifactId>
+    <version>1.0.0-RELEASE</version>
+</dependency>
+```
 **How to use**
 
 1. Specify the annotation @Mask in the java domain object.
