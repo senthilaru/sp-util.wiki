@@ -6,17 +6,19 @@ It will scan through the object graph deeper and finds the `@Mask` annotation an
 **How to use**
 
 1. Specify the annotation @Mask in the java domain object.
-> Example:
-
-> `public class UserInfo{`
->    `@Mask   `
->    `private String emailId;`
-> `}`
-
+``` java
+public class UserInfo{
+   @Mask  
+   private String emailId;
+}
+```
 2. Initialize the MaskLogger and use the toString method, pass the domain object.
-> `UserInfo instance = new UserInfo();`
-> `MaskLogger maskLogger= new MaskLogger();`
-> `String maskedString = maskLogger.toString(instance);`
-
+``` java
+UserInfo instance = new UserInfo();
+MaskLogger maskLogger= new MaskLogger();
+String maskedString = maskLogger.toString(instance);
+```
 Note: If you using it in the spring application, initialize using below
-> `<bean id="maskLogger" class="com.immibytes.util.log.MaskLogger"/>`
+``` xml
+<bean id="maskLogger" class="com.immibytes.util.log.MaskLogger"/>
+```
